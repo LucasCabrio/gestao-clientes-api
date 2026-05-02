@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestao de Clientes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">Frontend da API Spring Boot</p>
+                <h1>Gestao de Clientes e Termos</h1>
+                <p class="hero-text">
+                    Interface simples em HTML, CSS e JavaScript puro para cadastrar,
+                    editar, listar e excluir clientes e termos de uso.
+                </p>
+            </div>
+            <div class="hero-badge">
+                <span>API</span>
+                <strong>localhost:8080</strong>
+            </div>
+        </header>
+
+        <section id="mensagem" class="mensagem hidden" role="alert"></section>
+
+        <main class="grid">
+            <section class="card">
+                <div class="section-header">
+                    <h2>Clientes</h2>
+                    <p>Cadastre e gerencie os clientes da aplicacao.</p>
+                </div>
+
+                <form id="cliente-form" class="form">
+                    <input type="hidden" id="cliente-id">
+
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="cliente-nome">Nome</label>
+                            <input type="text" id="cliente-nome" placeholder="Nome do cliente" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="cliente-telefone">Telefone</label>
+                            <input type="text" id="cliente-telefone" placeholder="(11) 99999-9999" required>
+                        </div>
+                    </div>
+
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="cliente-email">Email</label>
+                            <input type="email" id="cliente-email" placeholder="cliente@email.com" required>
+                        </div>
+
+                        <div class="field checkbox-field">
+                            <label for="cliente-termo">
+                                <input type="checkbox" id="cliente-termo">
+                                Aceitou o termo de uso
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" class="btn primary">Salvar cliente</button>
+                        <button type="button" class="btn secondary" id="cancelar-cliente">Cancelar edicao</button>
+                    </div>
+                </form>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Telefone</th>
+                                <th>Email</th>
+                                <th>Termo</th>
+                                <th>Acoes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cliente-tabela"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="section-header">
+                    <h2>Termos de Uso</h2>
+                    <p>Cadastre e mantenha os termos de uso disponiveis.</p>
+                </div>
+
+                <form id="termo-form" class="form">
+                    <input type="hidden" id="termo-id">
+
+                    <div class="field">
+                        <label for="termo-descricao">Descricao</label>
+                        <textarea id="termo-descricao" rows="4" placeholder="Descreva o termo de uso" required></textarea>
+                    </div>
+
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="termo-data">Data</label>
+                            <input type="date" id="termo-data" required>
+                        </div>
+
+                        <div class="field checkbox-field">
+                            <label for="termo-status">
+                                <input type="checkbox" id="termo-status">
+                                Termo ativo
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" class="btn primary">Salvar termo</button>
+                        <button type="button" class="btn secondary" id="cancelar-termo">Cancelar edicao</button>
+                    </div>
+                </form>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Descricao</th>
+                                <th>Data</th>
+                                <th>Status</th>
+                                <th>Acoes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="termo-tabela"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
